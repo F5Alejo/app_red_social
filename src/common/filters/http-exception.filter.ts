@@ -1,0 +1,23 @@
+import {
+    ExceptionFilter,
+    Catch,
+    ArgumentsHost,
+    HttpException,
+} from '@nestjs/common';
+
+/**
+ * Captura de errores Globales
+ */
+@Catch(HttpException)
+export class HttpExceptionFilter 
+    implements ExceptionFilter {
+        catch(exception: HttpException, host: ArgumentsHost) {
+            const response = host.switchToHttp().getResponse();
+            const status = exception.getStatus();
+            response.status(status).json({
+                success: false,
+                statusCode: status,
+                data: exception.getResponse(),
+            });
+        }
+}
