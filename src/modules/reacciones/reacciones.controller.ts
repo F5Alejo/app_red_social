@@ -14,6 +14,11 @@ export class ReaccionesController {
         return this.reaccionesService.create(dto);
     }
 
+    @Get()
+    findAll() {
+        return this.reaccionesService.findAll();
+    }
+
     @Get('publicacion/:publicacionId')
     findByPublicacion(@Param('publicacionId') publicacionId: string) {
         return this.reaccionesService.findByPublicacion(publicacionId);

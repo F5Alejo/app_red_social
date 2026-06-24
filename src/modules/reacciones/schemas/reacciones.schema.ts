@@ -11,7 +11,7 @@ export enum TipoReaccion {
     ANGRY = 'ANGRY',
 }
 
-@Schema({ timestamps: true })
+@Schema({ collection: 'reacciones', timestamps: true })
 export class Reaccion {
     @Prop({ type: Types.ObjectId, ref: 'Publicacion', required: true })
     publicaciones_id!: Types.ObjectId;

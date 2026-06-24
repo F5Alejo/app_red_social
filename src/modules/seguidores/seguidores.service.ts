@@ -33,6 +33,14 @@ export class SeguidoresService {
         return ResponseHelper.success(seguidor, 201);
     }
 
+    async findAll() {
+        const relaciones = await this.seguidorModel
+            .find({ activo: true })
+            .populate('seguidor_id')
+            .populate('seguido_id');
+        return ResponseHelper.success(relaciones, 200);
+    }
+
     async findSeguidores(usuarioId: string) {
         // Usuarios que siguen a usuarioId
         const seguidores = await this.seguidorModel

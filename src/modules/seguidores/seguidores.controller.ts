@@ -13,6 +13,11 @@ export class SeguidoresController {
         return this.seguidoresService.seguir(dto);
     }
 
+    @Get()
+    findAll() {
+        return this.seguidoresService.findAll();
+    }
+
     @Get('seguidores/:usuarioId')
     findSeguidores(@Param('usuarioId') usuarioId: string) {
         return this.seguidoresService.findSeguidores(usuarioId);

@@ -26,6 +26,14 @@ export class ReaccionesService {
         return ResponseHelper.success(reaccion, 201);
     }
 
+    async findAll() {
+        const reacciones = await this.reaccionModel
+            .find({ activo: true })
+            .populate('usuario_id')
+            .populate('publicaciones_id');
+        return ResponseHelper.success(reacciones, 200);
+    }
+
     async findByPublicacion(publicacionId: string) {
         const reacciones = await this.reaccionModel
             .find({ publicaciones_id: publicacionId, activo: true })

@@ -11,6 +11,7 @@ export type UserDocument = User & Document;
  */
 
 @Schema({
+    collection: 'usuarios',
     timestamps: true,
 })
 

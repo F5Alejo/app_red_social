@@ -3,7 +3,7 @@ import { Document, Types } from 'mongoose';
 
 export type SeguidorDocument = Seguidor & Document;
 
-@Schema({ timestamps: true })
+@Schema({ collection: 'seguidores', timestamps: true })
 export class Seguidor {
     @Prop({ type: Types.ObjectId, ref: 'User', required: true })
     seguidor_id!: Types.ObjectId;
