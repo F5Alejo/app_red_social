@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Delete, Body, Param } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Body, Param, Patch } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { PublicacionesService } from './publicaciones.service';
 import { CreatePublicacionDto } from './dto/create-publicaciones-dto';
@@ -32,6 +32,26 @@ export class PublicacionesController {
     @Put(':id')
     update(@Param('id') id: string, @Body() dto: UpdatePublicacionDto) {
         return this.publicacionesService.update(id, dto);
+    }
+/**
+ * Actualizacion parcial de un rol
+ */
+    @Patch(':id')
+    partialUpdate(
+        @Param('id') id: string,
+        @Body() dto: UpdatePublicacionDto,
+    ){
+        return this.publicacionesService.partialUpdate(id, dto);
+    }
+/**
+ * Restaurar un rol eliminado logicamente
+ * 
+ */
+    @Patch(':id/restaurar')
+    restore(
+        @Param('id') id: string,
+    ){
+        return this.publicacionesService.restore(id);
     }
 
     @Delete(':id')

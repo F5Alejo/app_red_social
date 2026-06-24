@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Delete, Body, Param } from '@nestjs/common';
+import { Controller, Get, Post, Put, Patch, Delete, Body, Param } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { ReaccionesService } from './reacciones.service';
 import { CreateReaccionDto } from './dto/create-reacciones-dto';
@@ -31,6 +31,11 @@ export class ReaccionesController {
 
     @Put(':id')
     update(@Param('id') id: string, @Body() dto: UpdateReaccionDto) {
+        return this.reaccionesService.update(id, dto);
+    }
+
+    @Patch(':id')
+    partialUpdate(@Param('id') id: string, @Body() dto: UpdateReaccionDto) {
         return this.reaccionesService.update(id, dto);
     }
 

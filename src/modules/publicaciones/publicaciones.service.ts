@@ -67,4 +67,21 @@ export class PublicacionesService {
         );
         return ResponseHelper.success(deleted, 200);
     }
+    async partialUpdate(id:string, dto:UpdatePublicacionDto){
+        const role=   await this.publicacionModel.findById(id);
+        if(!role){
+            throw new NotFoundException('Rol no encontrado');
+        }       
+        const updatedRole= await this.publicacionModel.findByIdAndUpdate(id, { $set: dto }, { new: true });
+        return ResponseHelper.success(updatedRole, 200);
+    }
+    async restore(id:string){
+    const role=   await this.publicacionModel.findById(id);
+    if (!role){
+        throw new NotFoundException('Publicacion no encontrado');
+    }   
+    const restoredPublicacion= await this.publicacionModel.findByIdAndUpdate(id, { activo: true }, { new: true });
+    return ResponseHelper.success(restoredPublicacion, 200);
+}
+
 }

@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Delete, Body, Param } from '@nestjs/common';
+import { Controller, Get, Post, Put, Patch, Delete, Body, Param } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { ComentariosService } from './comentarios.service';
 import { CreateComentarioDto } from './dto/create-comentarios-dto';
@@ -31,6 +31,11 @@ export class ComentariosController {
 
     @Put(':id')
     update(@Param('id') id: string, @Body() dto: UpdateComentarioDto) {
+        return this.comentariosService.update(id, dto);
+    }
+
+    @Patch(':id')
+    partialUpdate(@Param('id') id: string, @Body() dto: UpdateComentarioDto) {
         return this.comentariosService.update(id, dto);
     }
 

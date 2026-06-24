@@ -57,6 +57,15 @@ export class SeguidoresService {
         return ResponseHelper.success(seguidos, 200);
     }
 
+    async update(id: string, dto: CreateSeguidorDto) {
+        const seguidor = await this.seguidorModel.findById(id);
+        if (!seguidor) {
+            throw new NotFoundException('Relación de seguimiento no encontrada');
+        }
+        const updated = await this.seguidorModel.findByIdAndUpdate(id, { $set: dto }, { new: true });
+        return ResponseHelper.success(updated, 200);
+    }
+
     async dejarDeSeguir(seguidorId: string, seguidoId: string) {
         const relacion = await this.seguidorModel.findOne({
             seguidor_id: seguidorId,
