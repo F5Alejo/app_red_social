@@ -3,6 +3,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Seguidor, SeguidorDocument } from './schemas/seguidores.schema';
 import { CreateSeguidorDto } from './dto/create-seguidores-dto';
+import { UpdateSeguidorDto } from './dto/update-seguidores-dto';
 import { ResponseHelper } from 'src/common/helpers/response.helper';
 
 @Injectable()
@@ -57,7 +58,7 @@ export class SeguidoresService {
         return ResponseHelper.success(seguidos, 200);
     }
 
-    async update(id: string, dto: CreateSeguidorDto) {
+    async update(id: string, dto: UpdateSeguidorDto) {
         const seguidor = await this.seguidorModel.findById(id);
         if (!seguidor) {
             throw new NotFoundException('Relación de seguimiento no encontrada');
