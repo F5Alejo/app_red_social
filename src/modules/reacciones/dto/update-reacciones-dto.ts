@@ -1,5 +1,5 @@
 import {PartialType} from '@nestjs/mapped-types';
-import { CreateRoleDto } from './create-role-dto';
+import { CreateRoleDto } from './create-reacciones-dto';
 
 /**
  * DTO paa actualizar un rol
