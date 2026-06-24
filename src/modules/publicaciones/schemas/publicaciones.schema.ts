@@ -1,28 +1,18 @@
-import {
-    Prop,
-    Schema,
-    SchemaFactory,
-}   from '@nestjs/mongoose';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Document, Types } from 'mongoose';
 
-import { Document } from 'mongoose';
+export type PublicacionDocument = Publicacion & Document;
 
-export type RoleDocument = Role & Document;
+@Schema({ timestamps: true })
+export class Publicacion {
+    @Prop({ type: Types.ObjectId, ref: 'User', required: true })
+    usuario_id!: Types.ObjectId;
 
-@Schema({
-    timestamps: true,
-})
-export class Role {
-    
-    @Prop({
-        required: true,/* Campo obligatorio */
-        unique: true,
-    })
-    nombre!: string;
-    
-    
-    @Prop({
-        default: true,/* Valor por defecto */
-    })
+    @Prop({ required: true })
+    contenido!: string;
+
+    @Prop({ default: true })
     activo!: boolean;
 }
-export const RoleSchema = SchemaFactory.createForClass(Role);
+
+export const PublicacionSchema = SchemaFactory.createForClass(Publicacion);

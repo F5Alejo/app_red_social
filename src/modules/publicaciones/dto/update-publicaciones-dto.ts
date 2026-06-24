@@ -1,12 +1,8 @@
-import {PartialType} from '@nestjs/mapped-types';
-import { CreateRoleDto } from './create-publicaciones-dto';
+import { PartialType } from '@nestjs/swagger';
+import { CreatePublicacionDto } from './create-publicaciones-dto';
 
 /**
- * DTO paa actualizar un rol
- * PartialType conviete todas las propiedades
- * CreateRoledDTO campos en opcionales
+ * Para editar una publicación solo se permite cambiar el contenido.
+ * usuario_id queda opcional por herencia pero el service no debe permitir cambiarlo.
  */
-
-export class UpdateRoleDto extends PartialType(
-    CreateRoleDto,
-){}
+export class UpdatePublicacionDto extends PartialType(CreatePublicacionDto) {}
